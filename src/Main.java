@@ -1,7 +1,7 @@
 import java.time.LocalDate;
 
 public class Main {
-    public static void checkLeapyear(int year) {
+    public static void CheckLeapyear(int year) {
         if (year > 0 && year <= 9999) {
             if ((year % 400) == 0 && year >= 1584) {
                 System.out.println(year + " год является високосным");
@@ -17,7 +17,7 @@ public class Main {
         }
     }
 
-    public static void selectionProgram(int clientOS, int clientDeviceYear) {
+    public static void SelectionProgram(int clientOS, int clientDeviceYear) {
         int currentYear = LocalDate.now().getYear();
         String nameOS = "No name";
         switch (clientOS) {
@@ -44,7 +44,7 @@ public class Main {
         }
     }
 
-    public static void calculationDeliveryDay(int deliveryDistance) {
+    public static void CalculationDeliveryDay(int deliveryDistance) {
         if (deliveryDistance < 20) {
             System.out.println("Потребуется " + 1 + " днь");
         } else if (deliveryDistance >= 20 && deliveryDistance < 60) {
@@ -59,10 +59,10 @@ public class Main {
 
     public static void main(String[] args) {
         // Задача 1
-        checkLeapyear(2020);
+        CheckLeapyear(2020);
         // Задача 2
-        selectionProgram(1, 2016);
+        SelectionProgram(1, 2016);
         // Задача 3
-        calculationDeliveryDay(45);
+        CalculationDeliveryDay(45);
     }
 }
