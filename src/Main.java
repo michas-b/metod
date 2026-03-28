@@ -2,45 +2,37 @@ import java.time.LocalDate;
 
 public class Main {
     public static void CheckLeapyear(int year) {
-        if (year > 0 && year <= 9999) {
-            if ((year % 400) == 0 && year >= 1584) {
-                System.out.println(year + " год является високосным");
-            } else if ((year % 100) == 0 && year >= 1584) {
-                System.out.println(year + " год не является високосным");
-            } else if ((year % 4) == 0 && year >= 1584) {
-                System.out.println(year + " год является високосным");
-            } else {
-                System.out.println(year + " год не является високосным");
-            }
+        if ((year % 400) == 0 && year >= 1584) {
+            System.out.println(year + " год является високосным");
+        } else if ((year % 100) == 0 && year >= 1584) {
+            System.out.println(year + " год не является високосным");
+        } else if ((year % 4) == 0 && year >= 1584) {
+            System.out.println(year + " год является високосным");
         } else {
-            System.out.println(year + " не является годом");
+            System.out.println(year + " год не является високосным");
         }
     }
 
     public static void SelectionProgram(int clientOS, int clientDeviceYear) {
         int currentYear = LocalDate.now().getYear();
-        String nameOS = "No name";
         switch (clientOS) {
             case 0:
-                nameOS = "iOS";
+                    if (clientDeviceYear >= 2015 && clientDeviceYear < currentYear) {
+                        System.out.println("Установите версию приложения для iOS по ссылке");
+                    } else {
+                        System.out.println("Установите облегченную версию приложения для iOS по ссылке");
+                    }
                 break;
             case 1:
-                nameOS = "Android";
+                    if (clientDeviceYear >= 2015 && clientDeviceYear < currentYear) {
+                        System.out.println("Установите версию приложения для Android по ссылке");
+                    } else {
+                        System.out.println("Установите облегченную версию приложения для Android по ссылке");
+                    }
                 break;
             default:
                 System.out.println("Не верно определена ОС");
                 break;
-        }
-        if (clientOS < 2 && clientOS >= 0) {
-            if (clientDeviceYear > 2007 && clientDeviceYear <= currentYear) {
-                if (clientDeviceYear >= 2015 && clientDeviceYear < currentYear) {
-                    System.out.println("Установите версию приложения для " + nameOS + " по ссылке");
-                } else {
-                    System.out.println("Установите облегченную версию приложения для " + nameOS + " по ссылке");
-                }
-            } else {
-                System.out.println("Не верно указан год для устройства " + nameOS);
-            }
         }
     }
 
@@ -48,13 +40,12 @@ public class Main {
         if (deliveryDistance < 20) {
             System.out.println("Потребуется " + 1 + " днь");
         } else if (deliveryDistance >= 20 && deliveryDistance < 60) {
-            System.out.println("Потребуется " + 2 + "дня");
+            System.out.println("Потребуется " + 2 + " дня");
         } else if (deliveryDistance >= 60 && deliveryDistance < 100) {
             System.out.println("Потребуется " + 3 + " днея ");
         } else {
             System.out.println("Доставки нет");
         }
-
     }
 
     public static void main(String[] args) {
